@@ -1,26 +1,65 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f6f7fb;
+  --surface: rgba(255, 255, 255, 0.68);
+  --surface-border: rgba(255, 255, 255, 0.7);
+  --text: #111827;
+  --muted: #4b5563;
+  --accent: #f6851b;
+  --accent-strong: #e2761b;
+  --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root.dark {
+  --bg: #0f1117;
+  --surface: rgba(17, 25, 40, 0.56);
+  --surface-border: rgba(99, 102, 241, 0.2);
+  --text: #f9fafb;
+  --muted: #cbd5e1;
+  --accent: #f6851b;
+  --accent-strong: #ff9b40;
+  --shadow-soft: 0 10px 30px rgba(2, 6, 23, 0.45);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(246, 133, 27, 0.1), transparent 40%),
+    radial-gradient(circle at 85% 15%, rgba(59, 130, 246, 0.1), transparent 35%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer utilities {
+  .glass {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .section-padding {
+    @apply px-4 py-16 sm:px-6 lg:px-8;
+  }
+
+  .container-max {
+    @apply mx-auto w-full max-w-6xl;
+  }
+
+  .text-muted {
+    color: var(--muted);
+  }
 }
