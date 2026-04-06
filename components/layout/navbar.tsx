@@ -9,32 +9,22 @@ import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 export function Navbar() {
   const [hidden, setHidden] = useState(false);
-  const lastYRef = useRef(0);
   const tickingRef = useRef(false);
+  const VISIBILITY_Y_THRESHOLD = 120;
 
   useEffect(() => {
-    lastYRef.current = window.scrollY;
+    const update = (y: number) => {
+      setHidden(y > VISIBILITY_Y_THRESHOLD);
+    };
+
+    update(window.scrollY);
 
     const onScroll = () => {
       if (tickingRef.current) return;
       tickingRef.current = true;
 
       window.requestAnimationFrame(() => {
-        const y = window.scrollY;
-        const delta = y - lastYRef.current;
-
-        // Always show near the very top.
-        if (y < 12) {
-          setHidden(false);
-        } else if (delta > 8) {
-          // Scrolling down → hide
-          setHidden(true);
-        } else if (delta < -8) {
-          // Scrolling up → show
-          setHidden(false);
-        }
-
-        lastYRef.current = y;
+        update(window.scrollY);
         tickingRef.current = false;
       });
     };
