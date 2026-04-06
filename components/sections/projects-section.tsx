@@ -24,20 +24,29 @@ export function ProjectsSection() {
             <p className="mt-3 text-sm leading-6 text-muted sm:text-base">
               {project.description}
             </p>
-            {project.url ? (
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-5 inline-flex rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-strong)]"
-              >
-                View Repository
-              </a>
-            ) : (
-              <p className="mt-5 text-sm font-medium text-[var(--accent)]">
-                This is the current project.
-              </p>
-            )}
+            <div className="mt-5 flex flex-wrap gap-3">
+              {project.url ? (
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-strong)]"
+                >
+                  View Repository
+                </a>
+              ) : null}
+
+              {project.liveUrl ? (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="glass inline-flex rounded-full px-4 py-2 text-sm font-semibold transition-colors hover:text-[var(--accent)]"
+                >
+                  Live Demo
+                </a>
+              ) : null}
+            </div>
           </article>
         ))}
       </div>

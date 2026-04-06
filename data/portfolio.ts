@@ -59,12 +59,14 @@ export const PROJECTS_CONTENT = [
     description:
       "Machine learning internship project focused on data preprocessing and regression for car price prediction.",
     url: "https://github.com/rajat-12-jadon/Internship_project.git",
+    liveUrl: "",
   },
   {
     title: "Personal Portfolio Website",
     description:
       "A modern, responsive personal portfolio built with Next.js, TypeScript, Tailwind CSS, and Framer Motion.",
-    url: "",
+    url: "https://github.com/rajat-12-jadon/portfolio",
+    liveUrl: "https://portfolio-coral-two-96.vercel.app/",
   },
 ] as const;
 
